@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Run a $50,000 NVIDIA B300 inside Claude with the Higgsfield MCP. Setup steps, the /gpu command, and copy-paste prompts. A free guide by Unnati Tripathi in paid partnership with Higgsfield." name="description"/>
+<title>A $50K GPU Inside Your Claude | AI with Unnati × Higgsfield</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--red:#cf292a;--cream:#fff9e6;--ink:#292827;--mute:#68655f;--peach:#f9ebda;--sage:#eeefdd;--line:#ded7c9}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:16px;line-height:1.7}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #0a73ff;outline-offset:3px}.wrap{max-width:1120px;margin:auto;padding:0 30px}.top{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid var(--line)}.topline{text-align:center;padding:16px 0 4px}.brand{font:800 clamp(26px,4vw,38px)/1 'Barlow Condensed',Impact,sans-serif;color:var(--red);letter-spacing:.065em;text-decoration:none}.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,40px);padding:10px 0 17px}.nav a{font-size:12px;letter-spacing:.07em;text-decoration:none;font-weight:700}.nav a:hover{color:var(--red)}.hero{background:var(--red);color:var(--cream);padding:80px 0 76px}.eyebrow{font:800 19px/1.1 'Barlow Condensed',Impact,sans-serif;letter-spacing:.16em;text-transform:uppercase}.pill{display:inline-block;background:var(--cream);color:var(--red);padding:8px 13px;margin:23px 0;font:800 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase}.hero h1{font:900 clamp(62px,11vw,137px)/.83 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.015em;text-transform:uppercase;margin:8px 0 29px;max-width:980px}.intro{font-size:clamp(19px,2.4vw,27px);max-width:790px;line-height:1.55}.byline{font-size:15px;opacity:.93;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--red);color:var(--cream);text-transform:uppercase;text-decoration:none;border:0;padding:18px 25px;font:800 19px/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:.06em;cursor:pointer;transition:transform .15s ease,filter .15s ease}.btn:hover{transform:translateY(-2px);filter:brightness(.94)}.btn.light{background:var(--cream);color:var(--red)}.hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:33px}.section{padding:75px 0}.section h2{font:900 clamp(43px,6.8vw,78px)/.95 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:9px 0 21px}.lead{max-width:840px;font-size:19px;color:#554f4b}.kicker{font:800 18px 'Barlow Condensed',sans-serif;color:var(--red);letter-spacing:.15em;text-transform:uppercase}.red{background:var(--red);color:var(--cream)}.red .kicker{color:var(--cream)}.red .lead{color:#ffdfd5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:23px;margin-top:35px}.card{padding:31px;background:var(--cream);color:var(--ink)}.card h3{font:900 clamp(27px,3.3vw,39px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:8px 0 16px}.card p{font-size:17px}.num{font:900 18px 'Barlow Condensed',sans-serif;color:var(--red);letter-spacing:.08em}.band{background:var(--sage);border-left:5px solid #8b9b87;padding:27px 31px;margin:24px 0}.band strong{display:block;color:#859781;font:800 19px 'Barlow Condensed',sans-serif;letter-spacing:.15em;text-transform:uppercase}.frame{background:#f2e6db;padding:15px;border:1px solid #d7c6ba;margin:30px 0}.frame img{width:100%;display:block}.caption{font-size:13px;color:var(--mute);margin-top:12px}.steps{counter-reset:step;display:grid;gap:15px;margin:28px 0}.step{display:grid;grid-template-columns:68px 1fr;gap:18px;align-items:start;padding:21px;background:#f9eedf;border-left:5px solid var(--red)}.step:before{counter-increment:step;content:counter(step,decimal-leading-zero);font:900 32px 'Barlow Condensed',sans-serif;color:var(--red)}.step h3{font:800 27px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 7px}.step p{margin:0}.prompt{background:#282828;color:#fff9e6;margin:25px 0;border-top:6px solid var(--red)}.prompthead{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 19px;border-bottom:1px solid #545454}.prompthead b{font:800 19px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}.copy{border:1px solid #fff9e6;background:none;color:inherit;cursor:pointer;padding:7px 14px;font:800 15px 'Barlow Condensed',sans-serif;text-transform:uppercase}.prompt pre{font:14px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 20px 25px;margin:0}.video{width:100%;display:block;background:#171717;max-height:690px}.videoBox{max-width:620px;margin:30px auto;border:12px solid #f8e8d6}.note{font-size:14px;color:var(--mute)}.red .note{color:#fbe7dc}.ctaCard{background:var(--cream);color:var(--ink);padding:37px;margin-top:27px}.ctaCard h3{font:900 42px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:10px 0}.ctaCard p{font-size:20px;max-width:760px}footer{border-top:1px solid var(--line);padding:39px 0;text-align:center;color:#969187;font-size:13px}.smallcaps{font:800 18px 'Barlow Condensed',sans-serif;letter-spacing:.13em;text-transform:uppercase}.links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px}.links a{font-weight:700;text-underline-offset:4px}.disclosure{border-top:1px solid #e9adad;margin-top:43px;padding-top:17px;font-size:14px;color:#ffe2d9}@media(max-width:650px){.wrap{padding:0 21px}.topline{padding-top:13px}.nav{gap:11px 18px;padding-bottom:13px}.nav a{font-size:11px}.hero{padding:56px 0}.hero h1{font-size:clamp(60px,13.5vw,85px)}.section{padding:57px 0}.grid{grid-template-columns:1fr}.step{grid-template-columns:46px 1fr;gap:11px;padding:17px}.step:before{font-size:26px}.card,.ctaCard{padding:24px}.intro{font-size:19px}.btn{width:100%}.hero .actions{flex-direction:column}.videoBox{border-width:6px}}
+.chipRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 6px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,249,230,.16);color:var(--cream);padding:8px 13px;font:800 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.chip:hover{background:rgba(255,249,230,.28)}
+.source{background:var(--peach);border-left:5px solid var(--red);padding:24px 30px;margin:0 0 10px;font-size:19px}
+.source a{color:var(--red);font-weight:700;text-underline-offset:4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.stat{background:var(--cream);color:var(--ink);padding:26px}
+.stat b{display:block;font:900 clamp(44px,6vw,64px)/.9 'Barlow Condensed',Impact,sans-serif;color:var(--red);margin-bottom:10px}
+.stat span{font-size:16px}
+code{background:#f1e2cf;padding:2px 7px;font:600 .92em ui-monospace,SFMono-Regular,Consolas,monospace}
+.red code{background:rgba(255,249,230,.18)}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.source{padding:20px}}
+</style></head>
+<body>
+<header class="top"><div class="wrap"><div class="topline"><a class="brand" href="#home">AI WITH UNNATI</a></div><nav aria-label="Main navigation" class="nav"><a href="#why">WHY GPUS</a><a href="#setup">SETUP</a><a href="#build">WHAT IT BUILDS</a><a href="#prompts">PROMPTS</a><a href="https://www.instagram.com/aiwithunnati/" rel="noopener" target="_blank">INSTAGRAM</a></nav></div></header>
+
+<main id="home">
+<section class="hero"><div class="wrap">
+<div class="chipRow"><span class="eyebrow">A free guide by Unnati Tripathi</span><a class="chip" href="https://www.instagram.com/aiwithunnati/" rel="noopener" target="_blank">↗ Instagram</a></div>
+<div class="pill">Paid partnership with Higgsfield</div>
+<h1>A $50,000 GPU. Inside your Claude.</h1>
+<p class="intro">Anthropic's biggest cost isn't people. It's compute: the chips that train and run AI models. I don't own an NVIDIA B300, but I'm using one right now from inside Claude. Connect the Higgsfield MCP, type <b>/gpu</b>, and Claude picks the GPU, opens the software and does the heavy work for you.</p>
+<div class="actions"><a class="btn light" href="https://higgsfield.ai/mcp?utm_source=ig&amp;utm_medium=social&amp;utm_category=gr&amp;utm_campaign=Higgsfield_x_Claude_GPU_Harness_-_IG&amp;utm_creator=aiwithunnati&amp;utm_platform_id=40913931290&amp;utm_content_type=ps&amp;utm_post=OzPWYN&amp;invite_code=higgsfield-x-claude-gpu-harness-ig-aiwithunnati-OzPWYN" rel="noopener sponsored" target="_blank">Get Higgsfield MCP + discount →</a><a class="btn" style="border:2px solid var(--cream)" href="#prompts">Jump to the prompts ↓</a></div>
+<p class="byline">Black Friday: Higgsfield is offering up to 75% off GPU time with no minimum commitment. Check the live price on the page before you start.</p>
+</div></section>
+
+<section class="section" style="padding-bottom:0"><div class="wrap">
+<div class="source"><b>Start here:</b> <a href="https://higgsfield.ai/mcp?utm_source=ig&amp;utm_medium=social&amp;utm_category=gr&amp;utm_campaign=Higgsfield_x_Claude_GPU_Harness_-_IG&amp;utm_creator=aiwithunnati&amp;utm_platform_id=40913931290&amp;utm_content_type=ps&amp;utm_post=OzPWYN&amp;invite_code=higgsfield-x-claude-gpu-harness-ig-aiwithunnati-OzPWYN" rel="noopener sponsored" target="_blank">Open the Higgsfield MCP setup page with my invite link →</a></div>
+</div></section>
+
+<section class="section red" id="why"><div class="wrap">
+<div class="kicker">Why this matters</div>
+<h2>Compute is the whole game.</h2>
+<p class="lead">The AI labs pour most of their money into GPUs. NVIDIA's B300 is its top AI chip, the same class of hardware used to train frontier models. Until now, using one meant buying one or signing a long cloud contract. Now it's a slash command.</p>
+<div class="stats">
+<div class="stat"><b>~$50K</b><span>Rough price of one NVIDIA B300 GPU</span></div>
+<div class="stat"><b>/gpu</b><span>The command you type inside Claude after connecting Higgsfield</span></div>
+<div class="stat"><b>75%</b><span>Up to this much off for Black Friday, with no minimum commitment</span></div>
+</div>
+</div></section>
+
+<section class="section" id="setup"><div class="wrap">
+<div class="kicker">Setup in 5 minutes</div>
+<h2>Connect Higgsfield to Claude</h2>
+<p class="lead">You don't need to install drivers or rent a server yourself. Claude talks to Higgsfield's GPUs through MCP (the standard way Claude connects to outside tools).</p>
+<div class="steps">
+<div class="step"><div><h3>Open my Higgsfield link</h3><p>Go to the <a href="https://higgsfield.ai/mcp?utm_source=ig&amp;utm_medium=social&amp;utm_category=gr&amp;utm_campaign=Higgsfield_x_Claude_GPU_Harness_-_IG&amp;utm_creator=aiwithunnati&amp;utm_platform_id=40913931290&amp;utm_content_type=ps&amp;utm_post=OzPWYN&amp;invite_code=higgsfield-x-claude-gpu-harness-ig-aiwithunnati-OzPWYN" rel="noopener sponsored" target="_blank">Higgsfield MCP page ↗</a>. The invite code is already in the link, so the Black Friday discount applies to your account.</p></div></div>
+<div class="step"><div><h3>Add the MCP to Claude</h3><p>Follow the connection steps on that page for the Claude app you use (Claude desktop, claude.ai or Claude Code). In Claude it shows up as a connector, so you add it once and it stays available.</p></div></div>
+<div class="step"><div><h3>Sign in to Higgsfield</h3><p>When Claude asks, sign in to your Higgsfield account and approve the connection. You never paste an API key into the chat.</p></div></div>
+<div class="step"><div><h3>Type /gpu</h3><p>Start a new chat and type <code>/gpu</code>. Claude shows the available GPUs and prices. Pick one, or let Claude choose based on your task.</p></div></div>
+<div class="step"><div><h3>Give it one prompt</h3><p>Describe what you want built. Claude starts the machine, opens the software it needs (like Blender) and works inside it. Watch the run and stop it when you're done so you only pay for what you use.</p></div></div>
+</div>
+<div class="band"><strong>Watch your spend</strong>GPU time is billed while the machine runs. Confirm the hourly price before you start a job, and shut the GPU down when the work is finished.</div>
+</div></section>
+
+<section class="section red" id="build"><div class="wrap">
+<div class="kicker">What can it actually build?</div>
+<h2>One prompt. A whole game world.</h2>
+<p class="lead">I asked for a AAA game scene set in Miami Beach. Claude picked the GPUs, opened Blender on its own, built the streets, lit the scenes, sculpted the characters and rigged them.</p>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>3D game worlds</h3><p>Streets, buildings, lighting and rigged characters, built in Blender from a single prompt.</p></div>
+<div class="card"><div class="num">02</div><h3>Real places in 3D</h3><p>People have rebuilt Shibuya Crossing in 3D from footage shot on a phone.</p></div>
+<div class="card"><div class="num">03</div><h3>Fine-tune open models</h3><p>Train open-source AI models on your own data without owning any hardware.</p></div>
+<div class="card"><div class="num">04</div><h3>Any heavy software</h3><p>Rendering, simulation, video and ML jobs that would melt a laptop run on cloud GPUs while Claude drives.</p></div>
+</div>
+</div></section>
+
+<section class="section" id="prompts"><div class="wrap">
+<div class="kicker">Copy and customise</div>
+<h2>Your starter prompts</h2>
+<p class="lead">Paste these into Claude after you've connected Higgsfield. Swap in your own city, style or dataset.</p>
+
+<div class="prompt"><div class="prompthead"><b>01 · AAA game scene in Blender</b><button class="copy" type="button">COPY PROMPT</button></div><pre>/gpu
+Use a Higgsfield GPU to make a AAA-quality game scene set in Miami Beach at golden hour.
+1. Pick a GPU that suits Blender rendering and tell me the hourly price before you start.
+2. Open Blender and build Ocean Drive: art deco hotels, palm trees, neon signs, parked cars, the beach and the sea.
+3. Light the scene for sunset with soft shadows and glowing neon.
+4. Sculpt and rig two stylised characters walking along the sidewalk.
+5. Render 3 cinematic stills and a 10-second camera fly-through.
+6. Save the .blend file and renders, give me download links, then shut the GPU down.</pre></div>
+
+<div class="prompt"><div class="prompthead"><b>02 · Rebuild a real place from phone footage</b><button class="copy" type="button">COPY PROMPT</button></div><pre>/gpu
+I'm uploading a phone video walking around [PLACE, e.g. Shibuya Crossing].
+Use a Higgsfield GPU to turn it into a 3D scene.
+1. Recommend the right GPU and show the price first.
+2. Extract frames, reconstruct the scene in 3D (photogrammetry or Gaussian splatting), and clean up stray geometry.
+3. Import it into Blender with correct scale and lighting.
+4. Render an orbit shot and export the scene as .glb.
+5. Send me the files and stop the GPU when finished.</pre></div>
+
+<div class="prompt"><div class="prompthead"><b>03 · Fine-tune an open-source model</b><button class="copy" type="button">COPY PROMPT</button></div><pre>/gpu
+Help me fine-tune a small open-source language model on my own data.
+1. Look at the dataset I upload and tell me if it's clean enough. Fix formatting into instruction/response pairs.
+2. Suggest a base model and a GPU that fits my budget of [BUDGET]. Show the estimated cost before starting.
+3. Run a LoRA fine-tune, log the loss, and evaluate on 20 held-out examples.
+4. Show me 5 before/after answers side by side.
+5. Save the adapter weights, give me the download link, and shut down the GPU.</pre></div>
+
+<div class="prompt"><div class="prompthead"><b>04 · Pick the right GPU for any job</b><button class="copy" type="button">COPY PROMPT</button></div><pre>/gpu
+I want to [DESCRIBE YOUR TASK].
+Before doing anything, list the Higgsfield GPUs that could handle it, the price per hour of each, and how long you expect the job to take on each one. Recommend the cheapest option that finishes in under [TIME]. Wait for my OK before you start the machine.</pre></div>
+</div></section>
+
+<section class="section red"><div class="wrap">
+<div class="kicker">Your next step</div>
+<h2>Start building today.</h2>
+<div class="ctaCard"><div class="kicker">Higgsfield × Claude</div><h3>Get the GPU harness</h3><p>Connect Higgsfield to Claude with my link and the Black Friday discount (up to 75% off, no minimum commitment) is applied to your account.</p><a class="btn" href="https://higgsfield.ai/mcp?utm_source=ig&amp;utm_medium=social&amp;utm_category=gr&amp;utm_campaign=Higgsfield_x_Claude_GPU_Harness_-_IG&amp;utm_creator=aiwithunnati&amp;utm_platform_id=40913931290&amp;utm_content_type=ps&amp;utm_post=OzPWYN&amp;invite_code=higgsfield-x-claude-gpu-harness-ig-aiwithunnati-OzPWYN" rel="noopener sponsored" target="_blank">Open Higgsfield MCP →</a></div>
+<div class="ctaCard"><div class="kicker">Follow for more</div><h3>More AI guides every week</h3><p>I post free, step-by-step AI guides on Instagram. Follow so you don't miss the next one.</p><a class="btn" href="https://www.instagram.com/aiwithunnati/" rel="noopener" target="_blank">Follow @aiwithunnati →</a></div>
+<p class="disclosure">Disclosure: this guide is a paid partnership with Higgsfield. Links to Higgsfield include my referral code. Prices and discounts are set by Higgsfield and may change; check them on Higgsfield's site before you buy.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div class="smallcaps">AI WITH UNNATI × HIGGSFIELD</div><div>Unnati Tripathi · CEO &amp; Co-founder, Maester Labs</div><div><a href="https://www.instagram.com/aiwithunnati/" rel="noopener" target="_blank">Instagram @aiwithunnati</a></div><div>© 2026 Unnati Tripathi. All rights reserved.</div></div></footer>
+<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.closest('.prompt').querySelector('pre').innerText;try{await navigator.clipboard.writeText(t);b.textContent='COPIED ✓'}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();b.textContent='COPIED ✓'}setTimeout(()=>b.textContent='COPY PROMPT',1900)}));</script>
+</body></html>
